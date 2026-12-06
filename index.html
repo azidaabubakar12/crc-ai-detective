@@ -1,146 +1,74 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>CRC AI Detective</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><title>CRC Detective | The Last Photograph</title>
 <style>
-:root{--bg:#101827;--panel:#182438;--panel2:#202f46;--text:#f4f7fb;--muted:#aab8ca;--accent:#f4c95d;--green:#67d5a5;--red:#ff8c8c;--line:#34445b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#23334c 0,#101827 48%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-main{width:min(920px,100%);margin:auto;padding:24px 16px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-weight:800;letter-spacing:.08em;font-size:13px;color:var(--accent)}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:12px}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.04;margin:8px 0 14px;letter-spacing:-.04em}h2{font-size:23px;margin:0 0 12px}h3{font-size:17px;margin:0 0 6px}.lead{font-size:18px;color:var(--muted);max-width:700px}.panel{background:linear-gradient(160deg,rgba(32,47,70,.96),rgba(24,36,56,.96));border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 18px 50px #0002}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.suspect{background:#101b2b;border:1px solid var(--line);padding:15px;border-radius:14px}.suspect .role{font-size:13px;color:var(--muted)}.suspect .avatar{font-size:26px;margin-bottom:7px}label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;border-radius:11px;border:1px solid var(--line);background:#0f1928;color:var(--text);padding:13px;font:inherit}textarea{min-height:92px;resize:vertical}button{border:0;border-radius:12px;padding:12px 17px;background:var(--accent);color:#18202d;font-weight:800;font-size:15px;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#293a53;color:var(--text);border:1px solid var(--line)}.danger{background:#5a2d38;color:#fff}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.row>*{flex:1}.timer{font-size:28px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--accent)}.stat{font-size:12px;color:var(--muted)}.clue{border-left:3px solid var(--accent);padding:11px 14px;background:#101b2b;border-radius:0 10px 10px 0;margin:10px 0}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:12px;background:#102e2a;color:#a8f0d0;margin:12px 0}.error{background:#452631;color:#ffd0d0}.small{font-size:13px;color:var(--muted)}.leader-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);gap:12px}.leader-row:last-child{border:0}.rank{color:var(--accent);font-weight:800;width:28px}.footer{text-align:center;color:#8291a5;font-size:12px;margin-top:28px}.bar{height:7px;background:#0c1522;border-radius:9px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}.qresponse{background:#102e2a;border:1px solid #285a4e;border-radius:12px;padding:12px;margin-top:10px}.case-tag{color:var(--accent);font-weight:800;font-size:12px;letter-spacing:.1em}
-@media(max-width:560px){main{padding:16px 12px 40px}.panel{padding:17px}.top{align-items:flex-start}.row.stack{display:block}.row.stack button{width:100%;margin-top:8px}}
-</style>
-</head>
-<body>
-<main>
-  <div class="top"><div class="brand">◈ CRC LEARNING LAB</div><div class="pill">AI DETECTIVE · PILOT</div></div>
-
-  <section id="welcome">
-    <div class="case-tag">CASE FILE 001</div>
-    <h1>The Case of the<br>Missing Diamond</h1>
-    <p class="lead">A valuable diamond has disappeared from a private study during a charity event. Three people had access to the area. Can you identify who took it?</p>
-    <div class="panel">
-      <h2>Before you begin</h2>
-      <div class="grid">
-        <div><div class="timer">05:00</div><div class="stat">Investigation time</div></div>
-        <div><div class="timer">05</div><div class="stat">Questions allowed</div></div>
-        <div><div class="timer">01</div><div class="stat">Final accusation</div></div>
-      </div>
-      <label for="nickname">Your nickname</label><input id="nickname" maxlength="20" placeholder="e.g. NetworkNinja" autocomplete="nickname">
-      <p class="small">No account or ChatGPT subscription required. Use a nickname rather than personal details.</p>
-      <button id="startBtn">Start investigation →</button>
-      <div id="welcomeMsg" class="small"></div>
-    </div>
-    <div class="small">Your score will appear on the live leaderboard after you submit your accusation.</div>
-  </section>
-
-  <section id="game" class="hidden">
-    <div class="row">
-      <div><div class="case-tag">INVESTIGATION IN PROGRESS</div><h2 id="hello">Detective</h2></div>
-      <div style="text-align:right"><div class="timer" id="clock">05:00</div><div class="stat">TIME REMAINING</div></div>
-    </div>
-    <div class="bar"><span id="timebar"></span></div>
-    <div class="panel">
-      <h2>Case briefing</h2>
-      <p>At 8:30 PM, the host discovered that the diamond was missing from a locked display box in the study. The event was still underway. The room had no visible signs of forced entry.</p>
-      <div class="grid">
-        <div class="suspect"><div class="avatar">👨‍🍳</div><h3>Alex</h3><div class="role">Chef · Working in the kitchen</div><p class="small">Was preparing food for the guests.</p></div>
-        <div class="suspect"><div class="avatar">📷</div><h3>Sarah</h3><div class="role">Guest · Taking photographs</div><p class="small">Was moving between the event hall and the study corridor.</p></div>
-        <div class="suspect"><div class="avatar">🛡️</div><h3>John</h3><div class="role">Security guard · On duty</div><p class="small">Had access to the security room and service corridor.</p></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="row"><div><h2>Ask the investigator</h2><div class="small">Ask about evidence, timelines, access or the suspects.</div></div><div style="text-align:right"><div class="timer" id="qcount">0/5</div><div class="stat">QUESTIONS USED</div></div></div>
-      <label for="question">Your question</label><textarea id="question" maxlength="220" placeholder="e.g. What happened to the CCTV around the time of the theft?"></textarea>
-      <div class="row stack"><button id="askBtn">Ask question</button><button id="cluesBtn" class="secondary">Review known evidence</button></div>
-      <div id="answerBox"></div>
-      <div id="evidence" class="hidden">
-        <div class="clue"><b>Evidence A — CCTV:</b> The study corridor camera was offline for approximately five minutes during the incident.</div>
-        <div class="clue"><b>Evidence B — Kitchen:</b> A glass was broken in the kitchen, drawing attention away from the corridor.</div>
-        <div class="clue"><b>Evidence C — Display:</b> No fingerprints were found on the display box.</div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>Submit your accusation</h2>
-      <p class="small">You can submit at any time, even if you have not used all five questions. You only get one final submission.</p>
-      <label for="suspectChoice">Who do you think took the diamond?</label>
-      <select id="suspectChoice"><option value="">Choose a suspect</option><option>Alex</option><option>Sarah</option><option>John</option></select>
-      <label for="reason">What evidence supports your conclusion?</label>
-      <textarea id="reason" maxlength="500" placeholder="Explain your reasoning in a few sentences."></textarea>
-      <button id="submitBtn">Lock in my accusation</button>
-      <div id="submitMsg" class="small"></div>
-    </div>
-  </section>
-
-  <section id="done" class="hidden">
-    <div class="panel">
-      <div class="case-tag">SUBMISSION RECEIVED</div><h1>Case closed,<br>Detective.</h1>
-      <p class="lead">Your accusation has been recorded. Your score will appear on the live leaderboard.</p>
-      <div id="myResult" class="notice">Loading your result…</div>
-      <button class="secondary" id="showBoardBtn">View live leaderboard</button>
-    </div>
-  </section>
-
-  <section id="board" class="panel">
-    <div class="row"><div><h2>Live leaderboard</h2><div class="small">Updates automatically every 15 seconds.</div></div><button class="secondary" id="refreshBtn">Refresh</button></div>
-    <div id="leaderboard"><p class="small">Leaderboard will appear once the game is connected to its shared results sheet.</p></div>
-  </section>
-  <div class="footer">CRC AI Detective · Lightweight pilot · Built for learning and collaboration</div>
-</main>
+:root{--bg:#101827;--panel:#1b2940;--panel2:#111c2e;--gold:#f2c96d;--muted:#aebbd0;--line:#3b4a62;--green:#73d8ae;--red:#f28e8e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26334a 0,#101827 60%);color:#f7f5ef;font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif}main{max-width:1120px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:13px}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 12px;color:var(--muted);font-size:11px}h1{font:700 clamp(36px,6vw,62px)/1.02 Georgia,serif;margin:12px 0;color:#fff3d8}h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:0 0 5px}.lead{font-size:18px;color:#c1ccda;max-width:760px}.panel{background:linear-gradient(145deg,#202f47,#172337);border:1px solid var(--line);border-radius:18px;padding:19px;margin:15px 0;box-shadow:0 15px 45px #0003}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stats{display:flex;gap:30px;flex-wrap:wrap}.stat strong{display:block;font-size:27px;color:var(--gold)}.muted,.small{color:var(--muted)}.small{font-size:12px}.tag{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:800}.suspect,.evidence{background:#111c2e;border:1px solid #3b4a62;border-radius:13px;overflow:hidden}.suspect{padding:13px}.portrait{height:105px;border-radius:9px;margin-bottom:9px;display:flex;align-items:end;padding:8px;font-size:34px;background:linear-gradient(135deg,#56657b,#1c2638)}.portrait span{font-size:12px;background:#0b1422c9;border-radius:7px;padding:3px 7px}.evidence{cursor:pointer;text-align:left;color:inherit;padding:0;transition:.15s}.evidence:hover,.suspect:hover{border-color:var(--gold);transform:translateY(-1px)}.evidence .art{height:112px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(135deg,#5b5144,#202d43)}.evidence .evtxt{padding:10px}.evidence .evtxt b{display:block}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.chat{min-height:250px;max-height:340px;overflow:auto;background:#101a2b;border:1px solid var(--line);border-radius:12px;padding:12px}.bubble{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:95%}.bot{background:#26364f}.user{background:#39415a;margin-left:auto}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.timer{font-size:28px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}input,textarea,select{width:100%;padding:12px;border-radius:10px;background:#0e1828;color:white;border:1px solid var(--line);font:inherit}textarea{min-height:72px}label{display:block;margin:10px 0 5px;color:var(--muted);font-size:13px}button{border:0;border-radius:10px;padding:11px 15px;background:var(--gold);color:#172033;font-weight:800;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#30415d;color:#fff;border:1px solid #455875}.danger{background:#693743;color:white}.notice{background:#12372f;color:#b6f4d9;border-radius:10px;padding:12px;margin:10px 0}.error{background:#492833;color:#ffd2d2}.hidden{display:none!important}.bar{height:7px;background:#0c1421;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}.leader{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}.footer{text-align:center;color:#7889a1;font-size:12px;margin-top:25px}.modal{position:fixed;inset:0;background:#050a13d9;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}.modalbox{width:min(560px,100%);background:#1b2940;border:1px solid var(--gold);border-radius:18px;padding:22px}.evbig{font-size:54px;text-align:center;padding:20px;background:#101a2b;border-radius:12px;margin:10px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.panel{padding:15px}.stats{gap:18px}}
+</style></head><body><main>
+<div class="top"><div>◈ CRC LEARNING LAB</div><div class="pill">CASE FILE 002 · AI DETECTIVE</div></div>
+<section id="welcome">
+<div class="tag">A CHARITY GALA. FIVE SUSPECTS. ONE DETAIL EVERYONE MISSED.</div><h1>The Last<br>Photograph</h1>
+<p class="lead">A rare blue diamond vanished during an exclusive charity gala. Five people had a reason to be near the display. Their stories almost fit—until the final photograph surfaced.</p>
+<div class="panel">
+<div class="stats"><div><strong>06:00</strong><span class="small">Investigation time</span></div><div><strong>07</strong><span class="small">AI questions</span></div><div><strong>05</strong><span class="small">Suspects</span></div></div>
+<label for="nickname">Your detective nickname</label><input id="nickname" maxlength="20" placeholder="e.g. CaseCloser">
+<p class="small">Use a nickname, not personal information. No ChatGPT account is required.</p><button id="startBtn">Enter the investigation →</button><div id="welcomeMsg" class="small"></div></div>
+</section>
+<section id="game" class="hidden">
+<div class="row"><div><div class="tag">INVESTIGATION IN PROGRESS</div><h2 id="hello">Detective</h2><div class="small">Inspect evidence, compare alibis and build a theory.</div></div><div style="text-align:right"><div class="timer" id="clock">06:00</div><div class="small">TIME REMAINING</div></div></div>
+<div class="bar"><span id="timebar" style="width:100%"></span></div>
+<div class="layout">
+<div>
+<div class="panel"><h2>Suspect board</h2><div class="grid" id="suspects"></div></div>
+<div class="panel"><h2>Evidence room <span class="small" id="evidenceCount">0/8 inspected</span></h2><div class="grid" id="evidence"></div><p class="small">Select an item to inspect its description. Some details may matter more than they first appear.</p></div>
+</div>
+<div>
+<div class="panel"><div class="row"><h2>AI investigator</h2><div style="text-align:right" class="small"><span id="qcount">0</span>/7 questions</div></div><div class="chat" id="chat"><div class="bubble bot">Welcome, detective. I can help interpret the case file, compare alibis and examine evidence. I won't make the accusation for you.</div></div>
+<label for="question">Ask an investigation question</label><textarea id="question" maxlength="350" placeholder="e.g. Which detail in the photograph conflicts with a suspect's account?"></textarea>
+<div class="row"><button id="askBtn">Ask investigator</button><button class="secondary" id="hintBtn">Request hint (−10 pts)</button></div><div id="gameMsg" class="small"></div>
+</div>
+<div class="panel"><h2>Make your accusation</h2><label for="suspectChoice">Who took the diamond?</label><select id="suspectChoice"><option value="">Choose a suspect…</option><option>Richard Cole</option><option>Emma Price</option><option>John Mercer</option><option>Daniel Reed</option><option>Lily Chen</option></select>
+<label for="reason">Explain the evidence behind your conclusion</label><textarea id="reason" maxlength="700" placeholder="Explain which clues support your theory…"></textarea><button id="submitBtn" class="danger">Submit final accusation</button><p class="small">One final submission. Your score rewards the correct conclusion and evidence-based reasoning.</p></div>
+<div class="panel"><h2>Live leaderboard</h2><div id="leaderboard" class="small">Loading…</div><button class="secondary" id="refreshBtn" style="margin-top:10px;width:100%">Refresh leaderboard</button></div>
+</div></div>
+</section>
+<section id="result" class="hidden"><div class="panel"><div class="tag">SUBMISSION RECEIVED</div><h1>Case closed,<br>Detective.</h1><p id="resultText" class="lead"></p><div class="notice" id="scoreText"></div><h2>The reveal</h2><p id="revealText"></p><button id="againBtn" class="secondary">Back to case page</button></div><div class="panel"><h2>Live leaderboard</h2><div id="finalBoard"></div></div></section>
+<div class="footer">CRC LEARNING LAB · FICTIONAL TRAINING SCENARIO</div></main>
+<div id="modal" class="modal hidden"><div class="modalbox"><div class="row"><h2 id="modalTitle">Evidence</h2><button class="secondary" id="closeModal" style="flex:0 0 auto">Close</button></div><div id="modalArt" class="evbig">🔎</div><p id="modalText"></p><div class="small" id="modalHint"></div></div></div>
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbwWz42i24b28-nzF1sXf0--CoueI0XnUo4gwbo8mrCCVzaYxs9v9Yk_xHGxpMMMq4jY/exec";
-const GAME_SECONDS = 300;
-let participantId = localStorage.getItem("crc_detective_id") || crypto.randomUUID();
-localStorage.setItem("crc_detective_id", participantId);
-let nickname = "", questionsUsed = 0, startedAt = 0, timerHandle = null, submitted = false;
-const $ = id => document.getElementById(id);
-function show(id){["welcome","game","done"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
-function api(action, params={}) {
-  return new Promise((resolve,reject)=>{
-    if(API_URL.startsWith("PASTE_")) return reject(new Error("The shared results service has not been connected yet. Follow the setup guide."));
-    const cb="crcCb"+Date.now()+Math.floor(Math.random()*10000), s=document.createElement("script");
-    const timeout=setTimeout(()=>{cleanup();reject(new Error("Connection timed out. Please try again."));},12000);
-    function cleanup(){clearTimeout(timeout);delete window[cb];s.remove();}
-    window[cb]=(data)=>{cleanup();resolve(data);};
-    const q=new URLSearchParams({action,callback:cb,...params});
-    s.src=API_URL+"?"+q.toString();s.onerror=()=>{cleanup();reject(new Error("Could not reach the results service."));};
-    document.body.appendChild(s);
-  });
-}
-function notify(el,msg,isError=false){el.textContent=msg;el.className=isError?"small error":"small";}
-async function start(){
-  nickname=$("nickname").value.trim();
-  if(!nickname){notify($("welcomeMsg"),"Please enter a nickname.",true);return;}
-  $("startBtn").disabled=true;
-  try{
-    const r=await api("start",{pid:participantId,nickname});
-    if(!r.ok) throw new Error(r.error||"Could not start.");
-    questionsUsed=0;startedAt=Date.now();$("hello").textContent="Good luck, "+nickname+".";show("game");startTimer();
-  }catch(e){notify($("welcomeMsg"),e.message,true);}
-  $("startBtn").disabled=false;
-}
-function startTimer(){clearInterval(timerHandle);timerHandle=setInterval(()=>{const left=Math.max(0,GAME_SECONDS-Math.floor((Date.now()-startedAt)/1000));$("clock").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");$("timebar").style.width=(left/GAME_SECONDS*100)+"%";if(left===0){clearInterval(timerHandle);$("clock").textContent="00:00";$("submitMsg").textContent="Time is up. Submit your accusation to finish."; $("submitMsg").className="small error";}},500);}
-async function ask(){
-  const q=$("question").value.trim();if(!q){notify($("answerBox"),"Type a question first.",true);return;}if(questionsUsed>=5){notify($("answerBox"),"You've used all five questions. Submit your accusation when ready.",true);return;}
-  $("askBtn").disabled=true;
-  try{const r=await api("ask",{pid:participantId,question:q});if(!r.ok)throw new Error(r.error||"Question could not be submitted.");questionsUsed=r.questionsUsed;$("qcount").textContent=questionsUsed+"/5";$("answerBox").innerHTML='<div class="qresponse"><b>Investigator:</b> '+escapeHtml(r.answer)+'</div>';$("question").value="";}
-  catch(e){notify($("answerBox"),e.message,true);} $("askBtn").disabled=false;
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function submit(){
-  const suspect=$("suspectChoice").value,reason=$("reason").value.trim();if(!suspect){notify($("submitMsg"),"Choose a suspect before submitting.",true);return;}if(reason.length<10){notify($("submitMsg"),"Please add a little more explanation (at least 10 characters).",true);return;}
-  if(!confirm("Submit your final accusation? You cannot change it afterwards."))return;
-  $("submitBtn").disabled=true;
-  try{const r=await api("submit",{pid:participantId,suspect,reason});if(!r.ok)throw new Error(r.error||"Submission failed.");submitted=true;clearInterval(timerHandle);$("myResult").textContent="Your score: "+r.score+" points. "+r.message;show("done");refreshBoard();}
-  catch(e){notify($("submitMsg"),e.message,true);$("submitBtn").disabled=false;}
-}
-async function refreshBoard(){
-  try{const r=await api("leaderboard");if(!r.ok)throw new Error(r.error||"Unavailable");const rows=r.rows||[];if(!rows.length){$("leaderboard").innerHTML='<p class="small">No submissions yet. Be the first detective to close a case.</p>';return;}
-  $("leaderboard").innerHTML=rows.map((x,i)=>'<div class="leader-row"><div class="row" style="flex:1"><span class="rank">#'+(i+1)+'</span><b>'+escapeHtml(x.nickname)+'</b></div><b>'+x.score+' pts</b></div>').join("");
-  }catch(e){$("leaderboard").innerHTML='<p class="small">Leaderboard is not connected yet. '+escapeHtml(e.message)+'</p>';}
-}
-$("startBtn").onclick=start;$("askBtn").onclick=ask;$("submitBtn").onclick=submit;$("cluesBtn").onclick=()=>$("evidence").classList.toggle("hidden");$("refreshBtn").onclick=refreshBoard;$("showBoardBtn").onclick=()=>$("board").scrollIntoView({behavior:"smooth"});refreshBoard();setInterval(refreshBoard,15000);
-</script>
-</body></html>
+const API="PASTE_WEB_APP_URL_HERE";
+const suspects=[
+{name:"Richard Cole",role:"Gala host",emoji:"🤵",image:"richard.jpg",desc:"Hosted the event and arranged the diamond display.",alibi:"Says he remained on stage during the donor speeches."},
+{name:"Emma Price",role:"Event planner",emoji:"👩🏻‍💼",image:"emma.jpg",desc:"Managed the running order, vendors and room access.",alibi:"Says she was coordinating the ballroom reset."},
+{name:"John Mercer",role:"Security supervisor",emoji:"🛡️",image:"john.jpg",desc:"Managed access cards and the CCTV control room.",alibi:"Says he was responding to a camera fault."},
+{name:"Daniel Reed",role:"Art consultant",emoji:"🖼️",image:"daniel.jpg",desc:"Advised on the diamond's display and valuation.",alibi:"Says he was speaking with a donor near the gallery."},
+{name:"Lily Chen",role:"Head chef",emoji:"👩🏻‍🍳",image:"lily.jpg",desc:"Managed catering and service staff throughout the gala.",alibi:"Says she remained in the kitchen during the theft."}
+];
+const evidence=[
+{title:"The display case",icon:"💎",image:"display_case.jpg",text:"The case was found open, but its glass was intact. There are no signs of forced entry. A thin line of blue velvet fibres was caught beneath the hinge.",hint:"The case itself may not have been damaged."},
+{title:"CCTV interruption",icon:"📹",image:"cctv.jpg",text:"The study corridor camera has a five-minute gap. The control log records a scheduled lighting-system reset, not a manual camera shutdown. The reset request was submitted before the gala.",hint:"A camera outage does not automatically mean the security guard caused it."},
+{title:"Broken glass",icon:"🥂",image:"broken_glass.jpg",text:"A wine glass broke near the ballroom entrance. The catering incident sheet records the break at 8:41 PM. The study display was last photographed intact at 8:46 PM.",hint:"Compare the times rather than assuming the broken glass was a distraction."},
+{title:"The last photograph",icon:"📸",image:"last_photo.jpg",text:"A guest's wide-angle photograph was taken at 8:49 PM. In the mirror behind the display, the reflection shows a catering trolley beside the service door. The trolley has a distinctive stitched blue cover.",hint:"Look closely at what appears in the reflection, not just the people in the foreground."},
+{title:"The event note",icon:"📝",image:"note.jpg",text:"A handwritten note says: 'Please return the blue presentation cloth after the final course.' It is signed with the initial L. The note is not proof of theft by itself.",hint:"Ask who handled the blue presentation cloth and why it matters."},
+{title:"The floor plan",icon:"🗺️",image:"floor_plan.jpg",text:"The service corridor connects the kitchen loading area to the study. Catering staff routinely use it. The corridor is outside the main ballroom camera view.",hint:"The route was available to more than security staff."},
+{title:"Access records",icon:"🎫",image:"access_card.jpg",text:"Four staff access cards opened the service corridor during the event. The log records card IDs, not the person physically carrying each card. A card entry alone cannot establish who used it.",hint:"Access logs need to be checked against other evidence."},
+{title:"Catering inventory",icon:"🍽️",image:"dessert_stand.jpg",text:"The kitchen inventory lists a covered dessert stand returned after the gala with a loose velvet lining. The stand was signed back in by the head chef. No one recorded an inspection of its lining.",hint:"Consider whether an ordinary catering item could conceal something small."}
+];
+let pid="",nickname="",used=0,hints=0,inspected=new Set(),started=0,deadline=0,timer=null,finished=false;
+const $=id=>document.getElementById(id);
+function call(action,params={}){return new Promise((resolve,reject)=>{const cb="cb_"+Math.random().toString(36).slice(2);const script=document.createElement("script");const timeout=setTimeout(()=>{cleanup();reject(new Error("Backend request timed out."))},18000);function cleanup(){clearTimeout(timeout);delete window[cb];script.remove()}window[cb]=data=>{cleanup();resolve(data)};const q=new URLSearchParams({action,callback:cb,...params});script.src=API+"?"+q.toString();script.onerror=()=>{cleanup();reject(new Error("Could not reach the game backend."))};document.body.appendChild(script)})}
+function show(id){["welcome","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function draw(){ $("suspects").innerHTML=suspects.map(s=>`<div class="suspect"><div class="portrait" style="background-image:linear-gradient(0deg,#0b1422aa,transparent),url(assets/${s.image});background-size:cover;background-position:center"><span>${s.role}</span></div><h3>${s.name}</h3><div class="small">${s.desc}</div><details class="small"><summary>View alibi</summary><p>${s.alibi}</p></details></div>`).join("");$("evidence").innerHTML=evidence.map((e,i)=>`<button class="evidence" data-i="${i}"><div class="art" style="background-image:linear-gradient(0deg,#0b142244,transparent),url(assets/${e.image});background-size:cover;background-position:center">${e.image?"":e.icon}</div><div class="evtxt"><b>${String(i+1).padStart(2,"0")} · ${e.title}</b><span class="small">${inspected.has(i)?"Inspected":"Click to inspect"}</span></div></button>`).join("");document.querySelectorAll(".evidence").forEach(b=>b.onclick=()=>inspect(+b.dataset.i));$("evidenceCount").textContent=inspected.size+"/8 inspected"}
+function inspect(i){const e=evidence[i];inspected.add(i);draw();$("modalTitle").textContent=e.title;$("modalArt").innerHTML=e.image?`<img src="assets/${e.image}" alt="${e.title}" style="max-width:100%;max-height:260px;border-radius:10px">`:e.icon;$("modalText").textContent=e.text;$("modalHint").textContent="Investigation note: "+e.hint;$("modal").classList.remove("hidden")}
+function bubble(who,txt){const d=document.createElement("div");d.className="bubble "+who;d.textContent=txt;$("chat").appendChild(d);$("chat").scrollTop=$("chat").scrollHeight}
+function message(t,err=false){$("gameMsg").textContent=t;$("gameMsg").className=err?"small error":"small"}
+async function start(){nickname=$("nickname").value.trim();if(!nickname){$("welcomeMsg").textContent="Please enter a nickname.";return}pid=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();$("startBtn").disabled=true;$("welcomeMsg").textContent="Starting your case…";try{const r=await call("start",{pid,nickname});if(!r.ok)throw Error(r.error);started=Date.now();deadline=started+360000;show("game");$("hello").textContent="Good hunting, "+nickname;draw();refreshBoard();timer=setInterval(tick,500);tick()}catch(e){$("welcomeMsg").textContent=e.message;$("startBtn").disabled=false}}
+function tick(){const left=Math.max(0,deadline-Date.now()),sec=Math.ceil(left/1000);$("clock").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");$("timebar").style.width=(left/360000*100)+"%";if(!left){clearInterval(timer);$("askBtn").disabled=true;$("hintBtn").disabled=true;message("Time is up. Submit your final accusation to close the case.",true)}}
+async function ask(){const q=$("question").value.trim();if(!q)return;if(used>=7){message("You've used all seven questions.",true);return}if(Date.now()>deadline){message("Your investigation time has ended. Submit your accusation.",true);return}$("askBtn").disabled=true;message("The investigator is reviewing the case file…");try{const r=await call("ask",{pid,question:q});if(!r.ok)throw Error(r.error);used=r.questionsUsed;$("qcount").textContent=used;bubble("user",q);bubble("bot",r.answer);$("question").value="";message("Question "+used+" of 7 used.")}catch(e){message(e.message,true)}finally{$("askBtn").disabled=false}}
+async function hint(){if(Date.now()>deadline){message("Time has ended.",true);return}$("hintBtn").disabled=true;try{const r=await call("hint",{pid});if(!r.ok)throw Error(r.error);hints++;bubble("bot","Optional hint: "+r.hint);message("Hint used. 10 points deducted from your maximum score.")}catch(e){message(e.message,true)}finally{$("hintBtn").disabled=false}}
+async function submit(){const suspect=$("suspectChoice").value,reason=$("reason").value.trim();if(!suspect||!reason){message("Choose a suspect and explain your reasoning.",true);return}if(finished)return;$("submitBtn").disabled=true;try{const r=await call("submit",{pid,suspect,reason,inspected:String(inspected.size),hints:String(hints)});if(!r.ok)throw Error(r.error);finished=true;clearInterval(timer);$("resultText").textContent=r.message;$("scoreText").textContent="Your score: "+r.score+" points.";$("revealText").textContent=r.reveal;show("result");refreshFinal()}catch(e){message(e.message,true);$("submitBtn").disabled=false}}
+async function refreshBoard(){try{const r=await call("leaderboard");$("leaderboard").innerHTML=r.rows.length?r.rows.slice(0,10).map((x,i)=>`<div class="leader"><b>#${i+1} ${escapeHtml(x.nickname)}</b><b>${x.score} pts</b></div>`).join(""):"No submissions yet."}catch(e){$("leaderboard").textContent="Leaderboard temporarily unavailable."}}
+async function refreshFinal(){await refreshBoard();$("finalBoard").innerHTML=$("leaderboard").innerHTML}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("startBtn").onclick=start;$("askBtn").onclick=ask;$("hintBtn").onclick=hint;$("submitBtn").onclick=submit;$("refreshBtn").onclick=refreshBoard;$("closeModal").onclick=()=>$("modal").classList.add("hidden");$("againBtn").onclick=()=>location.reload();setInterval(()=>{if(!$("game").classList.contains("hidden"))refreshBoard()},15000);
+</script></body></html>
